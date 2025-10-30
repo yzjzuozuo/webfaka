@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>账号售卖平台 - TikTok/Instagram/X</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3a86ff;
+            --secondary-color: #8338ec;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --border-radius: 5px;
+            --box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+            padding: 10px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 头部样式 */
+        .header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* 平台选择下拉菜单 */
+        .filter-section {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .filter-select {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            background: white;
+            font-size: 1rem;
+            width: 200px;
+            box-shadow: var(--box-shadow);
+        }
+
+        /* 商品列表 */
+        .products {
+            margin-bottom: 30px;
+        }
+
+        .product-list {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+        }
+
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.3s ease;
+        }
+
+        .product-item:last-child {
+            border-bottom: none;
+        }
+
+        .product-item:hover {
+            background: #f9f9f9;
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-platform {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .tiktok-platform {
+            background: #000000;
+            color: white;
+        }
+
+        .instagram-platform {
+            background: #E4405F;
+            color: white;
+        }
+
+        .x-platform {
+            background: #000000;
+            color: white;
+        }
+
+        .product-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .product-features {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .product-features span {
+            margin-right: 15px;
+        }
+
+        .product-features i {
+            margin-right: 5px;
+            color: #38b000;
+        }
+
+        .product-price {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-right: 15px;
+            font-size: 1.1rem;
+        }
+
+        .product-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .buy-btn {
+            padding: 8px 15px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .buy-btn:hover {
+            background: var(--secondary-color);
+        }
+
+        /* 购物车 */
+        .cart-section {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .cart-title {
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-clear {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .cart-items {
+            margin-bottom: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .cart-item-desc {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .cart-item-price {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .cart-item-remove {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-total {
+            text-align: right;
+            font-weight: bold;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+            font-size: 1.2rem;
+        }
+
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: #ff006e;
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .checkout-btn:hover {
+            background: #d8005e;
+        }
+
+        .checkout-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 15px 0;
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        /* 空购物车提示 */
+        .empty-cart {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .product-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .product-actions {
+                width: 100%;
+                justify-content: space-between;
+                margin-top: 10px;
+            }
+            
+            .product-price {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>社交账号售卖平台</h1>
+            <p>TikTok | Instagram | X 各类账号</p>
+        </div>
+
+        <!-- 平台选择下拉菜单 -->
+        <div class="filter-section">
+            <select class="filter-select" id="platformFilter">
+                <option value="all">全部平台</option>
+                <option value="tiktok">TikTok</option>
+                <option value="instagram">Instagram</option>
+                <option value="x">X</option>
+            </select>
+        </div>
+
+        <!-- 商品列表 -->
+        <div class="products">
+            <div class="product-list" id="productList">
+                <!-- 商品1 -->
+                <div class="product-item" data-platform="tiktok">
+                    <div class="product-info">
+                        <span class="product-platform tiktok-platform">TikTok</span>
+                        <div class="product-title">基础粉丝账号</div>
+                        <div class="product-features">
+                            <span><i class="fas fa-users"></i> 1000-2000粉丝</span>
+                            <span><i class="fas fa-heart"></i> 5000-10000点赞</span>
+                            <span><i class="fas fa-map-marker-alt"></i> 美国地区</span>
+                            <span><i class="fas fa-shield-alt"></i> 30天售后</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <div class="product-price">¥89</div>
+                        <button class="buy-btn" data-id="1" data-title="TikTok基础粉丝账号" data-price="89">加入购物车</button>
+                    </div>
+                </div>
+
+                <!-- 商品2 -->
+                <div class="product-item" data-platform="instagram">
+                    <div class="product-info">
+                        <span class="product-platform instagram-platform">Instagram</span>
+                        <div class="product-title">高质量粉丝账号</div>
+                        <div class="product-features">
+                            <span><i class="fas fa-users"></i> 2000-5000粉丝</span>
+                            <span><i class="fas fa-heart"></i> 真实活跃用户</span>
+                            <span><i class="fas fa-map-marker-alt"></i> 欧洲地区</span>
+                            <span><i class="fas fa-shield-alt"></i> 60天售后</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <div class="product-price">¥129</div>
+                        <button class="buy-btn" data-id="2" data-title="Instagram高质量粉丝账号" data-price="129">加入购物车</button>
+                    </div>
+                </div>
+
+                <!-- 商品3 -->
+                <div class="product-item" data-platform="x">
+                    <div class="product-info">
+                        <span class="product-platform x-platform">X</span>
+                        <div class="product-title">基础X账号</div>
+                        <div class="product-features">
+                            <span><i class="fas fa-users"></i> 500-1000粉丝</span>
+                            <span><i class="fas fa-history"></i> 正常发布历史</span>
+                            <span><i class="fas fa-map-marker-alt"></i> 全球地区可选</span>
+                            <span><i class="fas fa-shield-alt"></i> 30天售后</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <div class="product-price">¥79</div>
+                        <button class="buy-btn" data-id="3" data-title="基础X账号" data-price="79">加入购物车</button>
+                    </div>
+                </div>
+
+                <!-- 商品4 -->
+                <div class="product-item" data-platform="tiktok">
+                    <div class="product-info">
+                        <span class="product-platform tiktok-platform">TikTok</span>
+                        <div class="product-title">高粉丝量账号</div>
+                        <div class="product-features">
+                            <span><i class="fas fa-users"></i> 10000+粉丝</span>
+                            <span><i class="fas fa-heart"></i> 50000+点赞</span>
+                            <span><i class="fas fa-map-marker-alt"></i> 多地区可选</span>
+                            <span><i class="fas fa-shield-alt"></i> 90天售后</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <div class="product-price">¥199</div>
+                        <button class="buy-btn" data-id="4" data-title="TikTok高粉丝量账号" data-price="199">加入购物车</button>
+                    </div>
+                </div>
+
+                <!-- 商品5 -->
+                <div class="product-item" data-platform="instagram">
+                    <div class="product-info">
+                        <span class="product-platform instagram-platform">Instagram</span>
+                        <div class="product-title">商业账号</div>
+                        <div class="product-features">
+                            <span><i class="fas fa-users"></i> 5000-10000粉丝</span>
+                            <span><i class="fas fa-briefcase"></i> 商业类别账号</span>
+                            <span><i class="fas fa-chart-line"></i> 高互动率</span>
+                            <span><i class="fas fa-shield-alt"></i> 90天售后</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <div class="product-price">¥159</div>
+                        <button class="buy-btn" data-id="5" data-title="Instagram商业账号" data-price="159">加入购物车</button>
+                    </div>
+                </div>
+
+                <!-- 商品6 -->
+                <div class="product-item" data-platform="x">
+                    <div class="product-info">
+                        <span class="product-platform x-platform">X</span>
+                        <div class="product-title">认证X账号</div>
+                        <div class="product-features">
+                            <span><i class="fas fa-check-circle"></i> 蓝V认证账号</span>
+                            <span><i class="fas fa-users"></i> 5000+粉丝</span>
+                            <span><i class="fas fa-bullhorn"></i> 高影响力账号</span>
+                            <span><i class="fas fa-shield-alt"></i> 60天售后</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <div class="product-price">¥149</div>
+                        <button class="buy-btn" data-id="6" data-title="认证X账号" data-price="149">加入购物车</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 购物车 -->
+        <div class="cart-section">
+            <div class="cart-title">
+                <h3>购物车</h3>
+                <button class="cart-clear" id="clearCart">清空购物车</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- 购物车内容将动态生成 -->
+                <div class="empty-cart">购物车为空</div>
+            </div>
+            <div class="cart-total">
+                总计: <span id="cartTotal">¥0</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn" disabled>立即购买</button>
+        </div>
+
+        <!-- 页脚 -->
+        <footer>
+            <p>© 2023 账号售卖平台 - 本网站仅为演示用途</p>
+        </footer>
+    </div>
+
+    <script>
+        // 购物车数据
+        let cart = [];
+
+        // DOM元素
+        const platformFilter = document.getElementById('platformFilter');
+        const productList = document.getElementById('productList');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const clearCartBtn = document.getElementById('clearCart');
+
+        // 平台筛选功能
+        platformFilter.addEventListener('change', function() {
+            const selectedPlatform = this.value;
+            const productItems = productList.querySelectorAll('.product-item');
+            
+            productItems.forEach(item => {
+                if (selectedPlatform === 'all' || item.getAttribute('data-platform') === selectedPlatform) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        // 添加到购物车功能
+        document.querySelectorAll('.buy-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const productId = this.getAttribute('data-id');
+                const productTitle = this.getAttribute('data-title');
+                const productPrice = parseInt(this.getAttribute('data-price'));
+                
+                // 检查商品是否已在购物车中
+                const existingItem = cart.find(item => item.id === productId);
+                
+                if (existingItem) {
+                    // 如果已存在，增加数量
+                    existingItem.quantity += 1;
+                } else {
+                    // 如果不存在，添加到购物车
+                    cart.push({
+                        id: productId,
+                        title: productTitle,
+                        price: productPrice,
+                        quantity: 1
+                    });
+                }
+                
+                // 更新购物车显示
+                updateCartDisplay();
+                
+                // 显示添加成功提示
+                alert(`已将 ${productTitle} 添加到购物车！`);
+            });
+        });
+
+        // 更新购物车显示
+        function updateCartDisplay() {
+            // 清空购物车显示
+            cartItems.innerHTML = '';
+            
+            // 计算总价
+            let total = 0;
+            
+            if (cart.length === 0) {
+                // 如果购物车为空，显示提示
+                cartItems.innerHTML = '<div class="empty-cart">购物车为空</div>';
+                checkoutBtn.disabled = true;
+            } else {
+                // 生成购物车项目
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item';
+                    cartItem.innerHTML = `
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${item.title}</div>
+                            <div class="cart-item-desc">数量: ${item.quantity}</div>
+                        </div>
+                        <div class="cart-item-price">¥${itemTotal}</div>
+                        <button class="cart-item-remove" data-id="${item.id}">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    
+                    cartItems.appendChild(cartItem);
+                });
+                
+                checkoutBtn.disabled = false;
+            }
+            
+            // 更新总价
+            cartTotal.textContent = `¥${total}`;
+            
+            // 添加移除按钮事件
+            document.querySelectorAll('.cart-item-remove').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const itemId = this.getAttribute('data-id');
+                    removeFromCart(itemId);
+                });
+            });
+        }
+
+        // 从购物车移除商品
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartDisplay();
+        }
+
+        // 清空购物车
+        clearCartBtn.addEventListener('click', function() {
+            if (cart.length > 0) {
+                if (confirm('确定要清空购物车吗？')) {
+                    cart = [];
+                    updateCartDisplay();
+                }
+            }
+        });
+
+        // 立即购买
+        checkoutBtn.addEventListener('click', function() {
+            if (cart.length > 0) {
+                alert('感谢您的购买！在实际项目中，这里将跳转到支付页面。');
+                // 在实际项目中，这里应该跳转到支付页面或显示支付表单
+            }
+        });
+
+        // 初始化购物车显示
+        updateCartDisplay();
+    </script>
+</body>
+</html>
